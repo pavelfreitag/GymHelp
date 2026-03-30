@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gym Help</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #fff;
+}
+.header {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid #333;
+}
+button {
+  background: #111;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 8px 12px;
+  margin: 5px;
+}
+.card {
+  padding: 16px;
+  border-bottom: 1px solid #222;
+}
+.small {
+  color: #aaa;
+  font-size: 14px;
+}
+img {
+  width: 100%;
+  border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1 data-cz="Cviky do posilovny" data-en="Gym Exercises"></h1>
+  <button onclick="setLang('cz')">CZ</button>
+  <button onclick="setLang('en')">EN</button>
+</div>
+
+<div class="card">
+  <h2 data-cz="Tlak na lavičce" data-en="Bench Press"></h2>
+  <div class="small" data-cz="Prsa, triceps" data-en="Chest, triceps"></div>
+</div>
+
+<div class="card">
+  <h2 data-cz="Dřep" data-en="Squat"></h2>
+  <div class="small" data-cz="Nohy, hýždě" data-en="Legs, glutes"></div>
+</div>
+
+<script>
+let lang = 'cz';
+
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('[data-cz]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+}
+
+setLang('cz');
+</script>
+
+</body>
+</html>
